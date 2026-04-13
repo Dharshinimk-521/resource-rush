@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "buildCommand": "react-scripts build",
+  "outputDirectory": "build",
+  "functions": {
+    "api/scores.js": {
+      "runtime": "nodejs18.x"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

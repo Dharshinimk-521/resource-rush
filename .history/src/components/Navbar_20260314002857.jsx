@@ -1,0 +1,86 @@
+import React, { useState } from 'react';
+import { AVATARS } from '../constants';
+import FeedbackModal from './FeedbackModal';
+import RulebookModal from './RulebookModal';
+import SoundModal    from './SoundModal';
+import TermsModal    from './TermsModal';
+import ContactModal  from './ContactModal';
+
+function SettingsDropdown({ onClose, onFeedback, onRulebook, onSound, onTerms }) {
+  const items = [
+    { icon: '⭐', label: 'Feedback',           action: onFeedback },
+    { icon: '📖', label: 'Rule Book',           action: onRulebook },
+    { icon: '🔊', label: 'Sound Settings',      action: onSound    },
+    { icon: '📜', label: 'Terms & Conditions',  action: onTerms    },
+  ];
+  return (
+    <>
+      {/* invisible backdrop to close on outside-click */}
+      <div style={{ position: 'fixed', inset: 0, zIndex: 149 }} onClick={onClose} />
+      <div className="settings-dropdown">
+        {items.map(({ icon, label, action }) => (
+          <div
+            key={label}
+            className="settings-item"
+            onClick={() => { action(); onClose(); }}
+          >
+            <span style={{ fontSize: '1.2rem' }}>{icon}</span>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default function Navbar({ profile, onHome, onRegister, onProfile }) {
+  const [showSettings, setShowSettings] = useState(false);
+  const [modal,  setModal]  = useState(null);
+  const [sounds, setSounds] = useState({ bgm: true, sfx: true, collect: true, gameover: true });
+
+  const av = AVATARS.find(a => a.id === profile?.avatarId) || AVATARS[0];
+
+  return (
+    <>
+      <nav className="navbar">
+        {/* Logo */}
+        <div className="nav-logo" onClick={onHome}>⚡ Resource Rush</div>
+
+        {/* Right side */}
+        <div className="nav-right">
+          {profile ? (
+            <div className="nav-profile-chip" onClick={onProfile}>
+              <div className="nav-avatar-mini" style={{ background: av.bg }}>
+                {av.emoji}
+              </div>
+              <span className="profile-name">{profile.username}</span>
+            </div>
+          ) : (
+            <button className="nav-btn" onClick={onRegister}>👤 Register</button>
+          )}
+
+          <button className="nav-btn" onClick={() => setModal('contact')}>📞</button>
+          <button className="nav-btn" onClick={() => setShowSettings(v => !v)}>⚙️ Settings</button>
+        </div>
+      </nav>
+
+      {/* Settings dropdown */}
+      {showSettings && (
+        <SettingsDropdown
+          onClose={() => setShowSettings(false)}
+          onFeedback={() => setModal('feedback')}
+          onRulebook={() => setModal('rulebook')}
+          onSound={()     => setModal('sound')}
+          onTerms={()     => setModal('terms')}
+        />
+      )}
+
+      {/* Modals */}
+      {modal === 'feedback' && <FeedbackModal onClose={() => setModal(null)} />}
+      {modal === 'rulebook' && <RulebookModal onClose={() => setModal(null)} />}
+      {modal === 'sound'    && <SoundModal    onClose={() => setModal(null)} sounds={sounds} setSounds={setSounds} />}
+      {modal === 'terms'    && <TermsModal    onClose={() => setModal(null)} />}
+      {modal === 'contact'  && <ContactModal  onClose={() => setModal(null)} />}
+    </>
+  );
+}
