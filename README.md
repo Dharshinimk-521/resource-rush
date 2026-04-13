@@ -187,6 +187,3 @@ The game is deployed and fully playable at:
 Register an account, pick your avatar, choose how long you want to play, and try to top the leaderboard.
 
 ---
-
-> Built as a mini-project for **21CSC204J – Design & Analysis of Algorithms**  
-> SRM Institute of Science and Technology, Ramapuram Campus, Chennai – 600089
